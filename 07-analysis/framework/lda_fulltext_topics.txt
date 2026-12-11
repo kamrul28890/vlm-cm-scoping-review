@@ -1,0 +1,32 @@
+
+===== LDA full text, k=3: C_v=0.548, diversity=0.97
+T0 n=45 C_v=0.41
+  words: ppe, llms, ontology, llm, vqa, rule, questions, ladder, graph, segmentation, entities, regulations, struction, accident, safety_regulations
+  paradigm {'A': 9, 'B1': 8, 'C': 28} | app {'safety': 34, 'quality': 5, 'progress': 2, 'documentation': 2, 'equipment': 1} | TRL {'3': 3, '4': 28, '5': 7, '6': 6, '7': 1}
+  e.g. 3D model-based reinforcement bar spacing measurement using s; Automated worker action recognition in construction videos v; Explainable VQA-based ladder safety monitoring for fall-risk
+T1 n=19 C_v=0.68
+  words: bim, robot, robots, physical, embodied, assembly, perception, sensor, point_cloud, vlm, execution, geometric, virtual, robotic, navigation
+  paradigm {'A': 6, 'B1': 1, 'B2': 1, 'C': 11} | app {'safety': 8, 'progress': 4, 'productivity': 4, 'inspection': 1, 'equipment': 1} | TRL {'3': 1, '4': 8, '5': 4, '6': 3, '7': 3}
+  e.g. Can Vision-Language Models Understand Construction Workers? ; AN INTELLIGENT CONSTRUCTION SYSTEM BASED ON DIGITAL TWIN AND; Assessing the Effectiveness of Generative Artificial Intelli
+T2 n=28 C_v=0.56
+  words: image_captioning, vlm, captions, vlms, caption, shot, clip, sentence, decoder, sentences, lstm, crack, captioning, attention_mechanism, qwen2
+  paradigm {'A': 5, 'B1': 12, 'B2': 9, 'C': 2} | app {'safety': 13, 'equipment': 5, 'documentation': 4, 'quality': 2, 'progress': 2} | TRL {'4': 27, '5': 1}
+  e.g. Probing vision and language models for construction waste ma; Are large pre-trained vision language models effective const; Construction site fall hazard identification and automated c
+
+===== LDA full text, k=4: C_v=0.524, diversity=0.97
+T0 n=38 C_v=0.34
+  words: llm, llms, vqa, questions, segmentation, ladder, state, question, zero_shot, camera, rule, struction, agent, clip, shot
+  paradigm {'A': 8, 'B1': 12, 'C': 18} | app {'safety': 27, 'quality': 5, 'progress': 4, 'documentation': 1, 'equipment': 1} | TRL {'4': 29, '5': 4, '6': 5}
+  e.g. Can Vision-Language Models Understand Construction Workers? ; 3D model-based reinforcement bar spacing measurement using s; Automated environmental assessment of construction sites usi
+T1 n=9 C_v=0.73
+  words: bim, robot, robots, embodied, assembly, vlm, physical, perception, sensor, execution, robotic, navigation, temporal, geometric, point_cloud
+  paradigm {'B1': 1, 'B2': 1, 'C': 7} | app {'productivity': 4, 'safety': 2, 'inspection': 1, 'equipment': 1, 'documentation': 1} | TRL {'3': 1, '4': 3, '6': 2, '7': 3}
+  e.g. AN INTELLIGENT CONSTRUCTION SYSTEM BASED ON DIGITAL TWIN AND; Automating on-site object inspection with a quadruped robot ; Multi-scale semantics meet SE(3) geometry: A sequence-aware 
+T2 n=24 C_v=0.66
+  words: image_captioning, vlm, captions, caption, vlms, sentence, sentences, decoder, captioning, lstm, crack, attention_mechanism, rule, annotations, hazard_identification
+  paradigm {'A': 3, 'B1': 8, 'B2': 9, 'C': 4} | app {'safety': 11, 'progress': 4, 'documentation': 4, 'quality': 2, 'equipment': 2} | TRL {'4': 20, '5': 4}
+  e.g. Probing vision and language models for construction waste ma; Are large pre-trained vision language models effective const; Automatic mapping of schedule activities and reality models 
+T3 n=21 C_v=0.35
+  words: ppe, ontology, clip, shot, entities, accident, person, yolo, entity, hot, activity_recognition, graph, productivity, zero_shot, regulations
+  paradigm {'A': 9, 'C': 12} | app {'safety': 15, 'equipment': 3, 'productivity': 2, 'documentation': 1} | TRL {'3': 3, '4': 11, '5': 4, '6': 2, '7': 1}
+  e.g. Assessing the Effectiveness of Generative Artificial Intelli; Automatic Detection of Unsafe Behaviors Resulting from the I; Improving on-site generalization of construction worker acti

@@ -1,0 +1,51 @@
+
+===== BERTopic HDBSCAN (automatic): 11 topics, C_v=0.752, diversity=0.84
+T0: 3556 passages from 90 papers, C_v=0.46
+  words: imagecaptioning, ppe, vlm, clip, captions, vqa, hazardidentification, shot, llm, rule
+T1: 101 passages from 9 papers, C_v=0.65
+  words: bim, pointcloud, reality, schedule, segmentation, waste, sustainability, lidar, indicators, progressmonitoring
+T2: 92 passages from 5 papers, C_v=0.89
+  words: bim, navigation, robot, obstacles, sensor, slam, lidar, viewpoint, discrepancies, localization
+T3: 83 passages from 5 papers, C_v=0.80
+  words: state, vibration, decisionsupport, parsing, states, attribute, coverage, seven, macro, expression
+T4: 68 passages from 2 papers, C_v=0.65
+  words: ergonomic, imagecaptioning, captions, pair, pose, postures, posture, sentence, poses, rebartying
+T5: 67 passages from 1 papers, C_v=0.82
+  words: degradation, spacing, upperbound, measurement, degraded, camera, error, measurements, positioning, signal
+T6: 66 passages from 3 papers, C_v=0.77
+  words: assembly, vlm, robot, embodied, execution, agent, collaborative, perception, physical, code
+T7: 57 passages from 3 papers, C_v=0.85
+  words: embodied, robots, pipe, robot, force, robotic, robotics, physical, assembly, sceneunderstanding
+T8: 51 passages from 1 papers, C_v=0.73
+  words: agent, mep, checking, graph, cross, rule, drawing, element, llm, layout
+T9: 45 passages from 3 papers, C_v=0.82
+  words: reconstruction, gaussian, bim, mllms, projection, priors, geometric, semanticsegmentation, distortion, mllm
+T10: 41 passages from 1 papers, C_v=0.84
+  words: node, geometric, diffusion, error, hierarchical, sequential, history, manipulation, pose, rebartying
+  paper-level dominant topic:
+   T0 n=79 paradigm {'A': 20, 'B1': 18, 'B2': 9, 'C': 32} | app {'safety': 52, 'documentation': 7, 'progress': 6, 'equipment': 6} | TRL {'3': 3, '4': 57, '5': 10, '6': 5, '7': 4}
+   T1 n=2 paradigm {'C': 2} | app {'progress': 2} | TRL {'5': 1, '6': 1}
+   T2 n=1 paradigm {'C': 1} | app {'inspection': 1} | TRL {'6': 1}
+   T3 n=1 paradigm {'C': 1} | app {'quality': 1} | TRL {'4': 1}
+   T4 n=2 paradigm {'B1': 2} | app {'safety': 2} | TRL {'4': 2}
+   T5 n=1 paradigm {'C': 1} | app {'quality': 1} | TRL {'6': 1}
+   T6 n=1 paradigm {'C': 1} | app {'productivity': 1} | TRL {'4': 1}
+   T7 n=2 paradigm {'B1': 1, 'C': 1} | app {'equipment': 1, 'productivity': 1} | TRL {'3': 1, '4': 1}
+   T8 n=1 paradigm {'C': 1} | app {'quality': 1} | TRL {'5': 1}
+   T9 n=1 paradigm {'C': 1} | app {'safety': 1} | TRL {'4': 1}
+   T10 n=1 paradigm {'B2': 1} | app {'productivity': 1} | TRL {'6': 1}
+
+===== BERTopic k-means k=4: 4 topics, C_v=0.569, diversity=0.95
+T0: 1894 passages from 84 papers, C_v=0.48
+  words: ppe, vlm, hazardidentification, rule, ontology, regulations, ladder, safetyregulations, llms, accident
+T1: 1541 passages from 83 papers, C_v=0.48
+  words: imagecaptioning, captions, clip, shot, caption, sentence, decoder, zeroshot, vlms, excavator
+T2: 713 passages from 30 papers, C_v=0.56
+  words: bim, pointcloud, state, robot, camera, navigation, agent, sensor, reality, segmentation
+T3: 197 passages from 6 papers, C_v=0.76
+  words: embodied, assembly, robots, robot, physical, robotic, perception, execution, vlm, geometric
+  paper-level dominant topic:
+   T0 n=43 paradigm {'A': 8, 'B1': 9, 'B2': 1, 'C': 25} | app {'safety': 43} | TRL {'3': 3, '4': 30, '5': 6, '6': 3, '7': 1}
+   T1 n=30 paradigm {'A': 10, 'B1': 11, 'B2': 8, 'C': 1} | app {'safety': 10, 'equipment': 6, 'documentation': 4, 'progress': 4} | TRL {'4': 28, '5': 2}
+   T2 n=15 paradigm {'A': 2, 'C': 13} | app {'quality': 4, 'progress': 4, 'documentation': 3, 'safety': 2} | TRL {'4': 3, '5': 4, '6': 5, '7': 3}
+   T3 n=4 paradigm {'B1': 1, 'B2': 1, 'C': 2} | app {'productivity': 3, 'equipment': 1} | TRL {'3': 1, '4': 2, '6': 1}

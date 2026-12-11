@@ -1,0 +1,13 @@
+# Topic modeling (07-analysis/framework)
+gensim>=4.3
+numpy>=1.24
+scikit-learn>=1.3
+umap-learn>=0.5
+hdbscan>=0.8
+bertopic>=0.16
+sentence-transformers>=2.2
+pymupdf>=1.23
+# Figures (scripts)
+matplotlib>=3.7
+python-pptx>=0.6
+pywin32>=306; sys_platform == "win32"
