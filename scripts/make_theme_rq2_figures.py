@@ -61,11 +61,8 @@ rows = [r for r in csv.DictReader(open(os.path.join(REPO, "04-extraction", "extr
                                        encoding="utf-8-sig")) if r["tier"].strip().lower() == "core"]
 topic = {r["screen_id"]: int(r["topic"]) for r in csv.DictReader(open(os.path.join(FW, "lda_fulltext_assign_k3.csv")))}
 sweep = list(csv.DictReader(open(os.path.join(FW, "lda_fulltext_sweep.csv"))))
-# the LDA model was fitted on 92 full texts (the 90 included + 2 later excluded); its panels use those 92
-import glob, json
-tm_rows = rows + [json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(REPO, "04-extraction", "records_excluded", "*.json"))
-                  if os.path.basename(f)[:-5] in topic]
-assert len(rows) == 90 and len(tm_rows) == 92 and {r["screen_id"] for r in tm_rows} == set(topic)
+tm_rows = rows  # the LDA model was fitted on the full texts of the 92 included studies
+assert len(rows) == 92 and {r["screen_id"] for r in tm_rows} == set(topic)
 
 ks = [int(s["k"]) for s in sweep]
 cv = [float(s["cv_mean"]) for s in sweep]
@@ -101,11 +98,11 @@ def modality(s):
 
 mxp = Counter((modality(r["input_modality"]), r["architecture_paradigm"]) for r in rows)
 mn = Counter(modality(r["input_modality"]) for r in rows)
-assert (mn["it"], mn["video"], mn["other"]) == (66, 9, 15)
+assert (mn["it"], mn["video"], mn["other"]) == (68, 9, 15)
 
 AUTO = {"automated", "fully-automated"}
 txa = Counter((r["temporal_component"] != "none", r["automation_level"] in AUTO) for r in rows)
-assert txa[(False, True)] + txa[(True, True)] == 66 and txa[(True, True)] + txa[(True, False)] == 15
+assert txa[(False, True)] + txa[(True, True)] == 68 and txa[(True, True)] + txa[(True, False)] == 15
 
 # ============================================================ figure: LDA themes (Section 3.4)
 fig = plt.figure(figsize=(6.47, 2.05))

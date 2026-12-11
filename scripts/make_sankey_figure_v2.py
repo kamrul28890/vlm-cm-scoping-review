@@ -120,7 +120,7 @@ for g in REGION_ORDER:
         COUNTRY_COLOR[c] = shade(REGION_COLOR[g], t)
 
 S = json.load(open(STATS, encoding="utf-8"))
-assert TOTAL == S["N"] == 90, (TOTAL, S["N"])
+assert TOTAL == S["N"] == 92, (TOTAL, S["N"])
 assert dict(par_n) == S["paradigm"], (dict(par_n), S["paradigm"])
 assert dict(app_n) == S["app"], (dict(app_n), S["app"])
 assert sum(cty_n.values()) == TOTAL
