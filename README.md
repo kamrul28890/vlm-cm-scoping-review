@@ -2,9 +2,9 @@
 
 This repository accompanies the article:
 
-> Md Kamruzzaman Kamrul. *From computer vision to vision–language models: A PRISMA-ScR scoping review of multimodal AI for active-phase construction management.* Submitted to *Automation in Construction*.
+> Md Kamruzzaman Kamrul. *Vision-language models in active-phase construction management: A PRISMA-ScR scoping review of architecture paradigms, technology readiness and evaluation practice.* Manuscript submitted for publication.
 
-It provides the database search strings, the full-text topic-modeling scripts with their parameters and outputs, and the scripts that draw the article's data figures. Study-level characteristics of the reviewed studies are in Supplementary Table S1 of the article.
+It provides the database search strings, the full-text topic-modeling scripts with their parameters and outputs, the scripts that draw the article's data figures, and the scripts behind the readiness, barrier and reporting tables. Study-level characteristics of the reviewed studies are in Supplementary Table S1 of the article.
 
 Author: Md Kamruzzaman Kamrul, Bowen School of Construction Management, Purdue University ([ORCID 0000-0002-7859-5564](https://orcid.org/0000-0002-7859-5564)).
 
@@ -31,6 +31,9 @@ scripts/
   make_theme_rq2_figures.py     topic-model figure and multimodal-integration figure
   make_sankey_figure_v2.py      paradigm–geography–application Sankey figure (built in PowerPoint)
   pptx_to_png.py                PowerPoint-to-PNG export used by the Sankey script (Windows only)
+  make_trl_figure.py            technology readiness level by paradigm and by application (Fig. 11)
+  aei_profiles.py               readiness and barrier cross-tabulations by paradigm, reporting rates (Table 6),
+                                publication dates, and overlap with the closest prior review (Section 4.2)
 ```
 
 Studies are identified by internal study IDs (for example `s019`, `sb003`, `an001`) in the assignment files.
@@ -54,7 +57,8 @@ Two inputs are not distributed, so the scripts cannot run from this repository a
 
 - **Full texts.** Publisher PDFs cannot be redistributed, so `fulltext_corpus.json` is not included. To rebuild it, obtain the PDFs and list them in `07-analysis/framework/fulltext_pdf_map.json` (study ID to PDF path), then run `build_fulltext.py`.
 - **Study-level charting table.** The scripts read `04-extraction/extractions_merged.csv` and `04-extraction/records/`, which are not part of this repository. The study-level characteristics are reported in Supplementary Table S1 of the article.
-- **Inspection extras.** `lda_fulltext_inspect.py` and the `inspect` mode of `bertopic_fulltext.py` also read `07-analysis/framework/trl_core.csv` (a readiness coding per study) to print topic profiles; it is not included.
+- **Readiness coding.** `07-analysis/framework/trl_core.csv` (one technology readiness level per study, assigned with the rubric in Section 2.5 of the article) is not included. `make_trl_figure.py`, `aei_profiles.py`, `lda_fulltext_inspect.py` and the `inspect` mode of `bertopic_fulltext.py` read it.
+- **Prior-review study list.** The overlap check in `aei_profiles.py` reads `Analysis_Results.xlsx` from the public repository of Erfani and Mansouri (2026), https://github.com/MTUresearch/MLLM-in-construction, placed in `00-competing-reviews/erfani2026/`. Publication dates come from Crossref metadata cached by DOI.
 
 With those inputs in place:
 
@@ -67,6 +71,8 @@ python 07-analysis/framework/bertopic_fulltext.py inspect
 python scripts/make_figures.py
 python scripts/make_theme_rq2_figures.py
 python scripts/make_sankey_figure_v2.py   # needs Microsoft PowerPoint (Windows)
+python scripts/make_trl_figure.py
+python scripts/aei_profiles.py
 ```
 
 On Windows, gensim's coherence model runs single-process (`processes=1`), as set in `tm_common.py`.
