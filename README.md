@@ -34,6 +34,8 @@ scripts/
   make_trl_figure.py            technology readiness level by paradigm and by application (Fig. 11)
   aei_profiles.py               readiness and barrier cross-tabulations by paradigm, reporting rates (Table 6),
                                 publication dates, and overlap with the closest prior review (Section 4.2)
+  model_families.py             model family and access (proprietary API or open weights) per study, by keyword rules
+  make_pathway_figure.py        deployment pathway by paradigm (Fig. 12)
 ```
 
 Studies are identified by internal study IDs (for example `s019`, `sb003`, `an001`) in the assignment files.
@@ -53,11 +55,11 @@ Studies are identified by internal study IDs (for example `s019`, `sb003`, `an00
 
 Python 3.10 was used. Install the dependencies with `pip install -r requirements.txt`.
 
-Two inputs are not distributed, so the scripts cannot run from this repository alone:
+Four inputs are not distributed, so the scripts cannot run from this repository alone:
 
 - **Full texts.** Publisher PDFs cannot be redistributed, so `fulltext_corpus.json` is not included. To rebuild it, obtain the PDFs and list them in `07-analysis/framework/fulltext_pdf_map.json` (study ID to PDF path), then run `build_fulltext.py`.
 - **Study-level charting table.** The scripts read `04-extraction/extractions_merged.csv` and `04-extraction/records/`, which are not part of this repository. The study-level characteristics are reported in Supplementary Table S1 of the article.
-- **Readiness coding.** `07-analysis/framework/trl_core.csv` (one technology readiness level per study, assigned with the rubric in Section 2.5 of the article) is not included. `make_trl_figure.py`, `aei_profiles.py`, `lda_fulltext_inspect.py` and the `inspect` mode of `bertopic_fulltext.py` read it.
+- **Readiness coding.** `07-analysis/framework/trl_core.csv` (one technology readiness level per study, assigned with the rubric in Section 2.5 of the article) is not included. `make_trl_figure.py`, `make_pathway_figure.py`, `model_families.py`, `aei_profiles.py`, `lda_fulltext_inspect.py` and the `inspect` mode of `bertopic_fulltext.py` read it.
 - **Prior-review study list.** The overlap check in `aei_profiles.py` reads `Analysis_Results.xlsx` from the public repository of Erfani and Mansouri (2026), https://github.com/MTUresearch/MLLM-in-construction, placed in `00-competing-reviews/erfani2026/`. Publication dates come from Crossref metadata cached by DOI.
 
 With those inputs in place:
@@ -73,6 +75,8 @@ python scripts/make_theme_rq2_figures.py
 python scripts/make_sankey_figure_v2.py   # needs Microsoft PowerPoint (Windows)
 python scripts/make_trl_figure.py
 python scripts/aei_profiles.py
+python scripts/model_families.py
+python scripts/make_pathway_figure.py
 ```
 
 On Windows, gensim's coherence model runs single-process (`processes=1`), as set in `tm_common.py`.

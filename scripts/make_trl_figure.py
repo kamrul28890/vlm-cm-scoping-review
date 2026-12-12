@@ -19,7 +19,7 @@ PAR = ["A", "B1", "B2", "C"]
 APP = ["safety", "progress", "equipment", "documentation", "quality", "productivity", "inspection", "sustainability"]
 cnt = collections.Counter((r["paradigm"], r["trl"]) for r in rows)
 cnta = collections.Counter((r["application"], r["trl"]) for r in rows)
-assert cnt[("C", "7")] == 4 and cnt[("B1", "4")] == 21  # quoted in Section 3.3.4
+assert cnt[("C", "7")] == 4 and cnt[("B1", "5")] == 12 and not any(cnt[(p, l)] for p in ("A", "B1") for l in ("6", "7"))  # quoted in Section 3.3.4
 
 fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.4), gridspec_kw={"width_ratios": [1, 1], "wspace": 0.55})
 for ax, groups, c, title in ((axes[0], PAR, cnt, "(a) Paradigm × TRL"), (axes[1], APP, cnta, "(b) Application × TRL")):

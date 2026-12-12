@@ -119,8 +119,8 @@ fig.savefig(os.path.join(FIG, "fig5_heatmap.png")); plt.close(fig)
 PERIODS = [("2020–2023", {"2020", "2021", "2022", "2023"}), ("2024", {"2024"}),
            ("2025", {"2025"}), ("2026*", {"2026"})]
 # ordinal by realism of the setting -> sequential ramp, light (lab) to dark (real-site)
-VSET = [("lab", "Laboratory", "#c5d9f7"), ("controlled-field", "Controlled field", "#6ea3ee"),
-        ("real-site", "Real site", ACCENT)]
+VSET = [("lab", "Laboratory data only", "#c5d9f7"), ("controlled-field", "Controlled field or user trial", "#6ea3ee"),
+        ("real-site", "Active-site data", ACCENT)]
 counts = {lbl: collections.Counter(d["validation_setting"] for d in core if d["year"] in yset)
           for lbl, yset in PERIODS}
 labels = [lbl for lbl, _ in PERIODS]
@@ -141,7 +141,7 @@ for key, legend, colr in VSET:
 for i, l in enumerate(labels):
     tot = sum(counts[l].values())
     field = counts[l]["real-site"] + counts[l]["controlled-field"]
-    ax.text(i, bottom[i] + max(bottom) * 0.04, f"{round(100*field/tot)}% field",
+    ax.text(i, bottom[i] + max(bottom) * 0.04, f"{round(100*field/tot)}% site or field",
             ha="center", va="bottom", fontsize=9, color=MUT)
 
 ax.set_ylabel("Included studies (n)")
