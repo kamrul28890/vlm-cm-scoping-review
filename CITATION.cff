@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use these scripts or outputs, please cite the article and this repository."
+message: "If you use these scripts or tables, please cite the article and this repository."
 title: "Vision-language models in active-phase construction management: A PRISMA-ScR scoping review of architecture paradigms, technology readiness and evaluation practice (companion repository)"
 type: software
 authors:
@@ -9,10 +9,10 @@ authors:
     affiliation: "Bowen School of Construction Management, Purdue University"
 repository-code: "https://github.com/kamrul28890/vlm-cm-scoping-review"
 license: MIT
-date-released: 2026-12-12
+date-released: 2026-12-13
 keywords:
   - vision-language models
   - construction management
   - scoping review
-  - topic modeling
+  - qualitative comparative analysis
   - technology readiness level

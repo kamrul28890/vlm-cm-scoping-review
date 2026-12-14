@@ -1,9 +1,8 @@
-# Inputs that are not redistributed (publisher full texts and the study-level charting table)
+# Inputs that are not redistributed (publisher full texts, charting records and coding)
 *.pdf
-07-analysis/framework/fulltext_corpus.json
-07-analysis/framework/fulltext_pdf_map.json
-07-analysis/framework/*.npy
 04-extraction/
+07-analysis/
+00-competing-reviews/
 # Generated figures
 08-manuscript/
 __pycache__/

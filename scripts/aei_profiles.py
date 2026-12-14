@@ -27,7 +27,7 @@ crosstab(trl, "paradigm", LEV, T + "trl_x_paradigm_core.csv")
 crosstab(trl, "application", LEV, T + "trl_x_application_core.csv")
 
 npar = collections.Counter(par.values())
-assert npar == {"C": 41, "B1": 21, "A": 20, "B2": 10}, npar
+assert npar == {"C": 45, "B1": 24, "A": 14, "B2": 9}, npar  # step 3 rules plus step 4 recodes sb004, sb055; sb014 (B1) charted (2026-12-13)
 with open(T + "barrier_x_paradigm_core.csv", "w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["barrier"] + [f"{p}_n" for p in PAR] + [f"{p}_pct" for p in PAR] + ["total_n"])
@@ -70,12 +70,14 @@ ids = {r["screen_id"] for r in trl}
 recs = [json.load(open(f"04-extraction/records/{i}.json", encoding="utf-8")) for i in ids]
 after = 0
 for r in recs:
-    m = json.load(open(cr_path(r["doi"].lower()), encoding="utf-8")).get("message")
-    if m is None:  # DataCite record (arXiv preprint sb055, 2024)
-        assert r["screen_id"] == "sb055"; continue
+    if r["screen_id"] == "sb055":  # first released on arXiv in Aug 2024; the journal version (ESWA, 2025) came later
+        continue
+    if r["screen_id"] == "sb014":  # Crossref has no online date (print 2025-03); the PDF says available online 6 January 2025
+        continue
+    m = json.load(open(cr_path(r["doi"].lower()), encoding="utf-8"))["message"]
     dp = min(tuple((m[k]["date-parts"][0] + [1, 1])[:2]) for k in ("published-online", "published-print", "issued", "published") if m.get(k))
     after += dp >= (2025, 3)
-assert after == 60, after  # quoted in Section 1 and the abstract
+assert after == 59, after  # quoted in Section 1 and the abstract
 print("first published after Feb 2025:", after, "of", len(recs))
 
 # Section 4.2 / Table 5: overlap with Erfani & Mansouri (2026), using their published list of 83 studies.
@@ -90,5 +92,5 @@ for t, ty in zip(erf["Title"], erf["TYPE"]):
     m = difflib.get_close_matches(nm(t), list(ours), n=1, cutoff=0.85)  # cutoff catches subtitle/spelling variants only (checked by hand)
     if m:
         shared[ours[m[0]]] = ty
-assert len(shared) == 14 and sum(v == "MLM" for v in shared.values()) == 12, shared
+assert len(shared) == 15 and sum(v == "MLM" for v in shared.values()) == 13, shared  # sb014 (E16) charted 2026-12-13
 print("shared with Erfani & Mansouri:", len(shared), "of which multimodal there:", sum(v == "MLM" for v in shared.values()))

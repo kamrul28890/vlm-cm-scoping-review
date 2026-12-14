@@ -7,6 +7,7 @@ import json, glob, os, collections
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import matplotlib.font_manager as fm
 
@@ -79,12 +80,13 @@ axes[0].set_xlabel("Included studies (n)"); axes[0].set_title("(a) Paradigm dist
 yy = list(range(2020, 2027))
 for k, p in enumerate(["A", "B1", "B2", "C"]):
     series = [sum(1 for d in core if d["architecture_paradigm"] == p and d["year"] == str(y)) for y in yy]
-    axes[1].plot(yy, series, marker="o", ms=4, lw=2, color=CAT[k], label=p, zorder=3)
+    axes[1].plot(yy, series, marker="osD^"[k], ls=["-", "--", ":", "-."][k], ms=4, lw=2, color=CAT[k], label=p, zorder=3)  # marker and dash keep the lines apart in black and white (ASCE)
 axes[1].set_title("(b) Paradigm × year", fontsize=10.5, loc="left", color=INK)
 axes[1].set_xlabel("Year"); axes[1].set_ylabel("Included studies (n)")
 axes[1].tick_params(length=0); axes[1].yaxis.grid(True, color="#e7eaef", zorder=0); axes[1].set_axisbelow(True)
 axes[1].legend(frameon=False, fontsize=9, title="Paradigm", title_fontsize=9, loc="upper left")
 axes[1].set_xticks(yy)
+axes[1].yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
 fig.savefig(os.path.join(FIG, "fig4_paradigm.png")); plt.close(fig)
 
 # ---------- Fig 5 — paradigm x application heatmap ----------
@@ -111,7 +113,7 @@ ax.set_xticks([j+0.5 for j in range(len(DOMS))]); ax.set_xticklabels(DOMS, rotat
 ax.set_yticks([i+0.5 for i in range(len(PARA))]); ax.set_yticklabels(PARA)
 ax.tick_params(length=0)
 for s in ax.spines.values(): s.set_visible(False)
-ax.set_title("Empty cells (orange dash) = unstudied paradigm × application combinations", fontsize=9, color=MUT, loc="left", pad=8)
+ax.set_title("Empty cells (dash) = unstudied paradigm × application combinations", fontsize=9, color=MUT, loc="left", pad=8)
 fig.savefig(os.path.join(FIG, "fig5_heatmap.png")); plt.close(fig)
 
 # ---------- Fig 6 — validation setting by publication period (core) ----------
