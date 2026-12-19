@@ -4,7 +4,7 @@ Run from repo root. Output: 07-analysis/tables/model_families_core.csv (per stud
 import csv, re, collections
 
 rows = [r for r in csv.DictReader(open("04-extraction/extractions_merged.csv", encoding="utf-8")) if r["tier"] == "core"]
-assert len(rows) == 92
+assert len(rows) == 86  # n after the step 8 consensus (2026-12-19)
 trl = {r["screen_id"]: int(r["trl"]) for r in csv.DictReader(open("07-analysis/framework/trl_core.csv", encoding="utf-8"))}
 bar = {b["barrier"]: set(s.strip() for s in b["screen_ids"].split(";")) for b in csv.DictReader(open("07-analysis/tables/deployment_barriers_core.csv", encoding="utf-8"))}
 

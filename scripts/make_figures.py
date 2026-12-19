@@ -71,7 +71,7 @@ fig.savefig(os.path.join(FIG, "fig3_application.png")); plt.close(fig)
 
 # ---------- Fig 4 — paradigm distribution + paradigm x year ----------
 pc = collections.Counter(d["architecture_paradigm"] for d in core)
-order = ["C", "B1", "A", "B2"]
+order = [p for p, _ in pc.most_common()]  # descending, as the counts change
 labels4 = {"A": "A · zero/few-shot", "B1": "B1 · fine-tuned VLM", "B2": "B2 · bespoke", "C": "C · hybrid/agentic"}
 fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.3), gridspec_kw={"width_ratios": [1, 1.15]})
 hbar(axes[0], [labels4[p] for p in order], [pc[p] for p in order], total=len(core))

@@ -42,7 +42,7 @@ for i, (k, sub) in enumerate(KINDS):
                 fontsize=6.2, color="white" if fit else INK, fontweight="bold" if fit else "normal", linespacing=1.05)
 ax.text(0.05, top + 0.18, "Kind of knowledge", fontsize=8, color="#555555", va="center")
 yb = top - 3 * rh - 0.18
-props = [("P1 (examined)", "Systems that hold needed\nproject knowledge externally\nreach on-site use more often"),
+props = [("P1 (examined, not supported)", "Systems that hold needed\nproject knowledge externally\nreach on-site use more often"),
          ("P4 (examined)", "Every locus raises offline\naccuracy, so offline gains do not\nseparate designs that reach sites"),
          ("P2, P3, P5 (agenda)", "Barrier follows the locus; volatile\nknowledge favours an external\nlocus; parameter-held rules\ntransfer poorly")]
 for j, (h, t) in enumerate(props):
@@ -57,14 +57,14 @@ recs = [json.load(open(f, encoding="utf-8")) for f in glob.glob(os.path.join(REP
 par = {r["screen_id"]: r["architecture_paradigm"] for r in recs if r["tier"] == "core"}
 loc = list(csv.DictReader(open(os.path.join(REPO, "04-extraction/locus_evidence/locus_evidence_core.csv"), encoding="utf-8")))
 dem = set(json.load(open(os.path.join(REPO, "04-extraction/locus_evidence/locus_evidence_summary.json")))["trl5_demoted_strict"])
-assert len(par) == len(loc) == 92
+assert len(par) == len(loc) == 86  # after the step 8 consensus (2026-12-19)
 SEG = ["3", "4", "5", "5d", "6", "7"]
 cnt = collections.defaultdict(collections.Counter)
 for r in loc:
     t = r["trl"] + ("d" if r["screen_id"] in dem else "")
     cnt[par[r["screen_id"]]][t] += 1
     cnt["All"][t] += 1
-assert sum(cnt["All"].values()) == 92 and cnt["All"]["5d"] == 20 and cnt["All"]["6"] + cnt["All"]["7"] == 12
+assert sum(cnt["All"].values()) == 86 and cnt["All"]["5d"] == 14 and cnt["All"]["6"] + cnt["All"]["7"] == 9
 rows = ["All", "C", "B1", "A", "B2"]
 NAME = {"All": "All studies", "C": "C hybrid or agentic", "B1": "B1 fine-tuned VLM", "A": "A zero/few-shot VLM", "B2": "B2 bespoke model"}
 COL = {"3": "#ececec", "4": "#c8c8c8", "5": "#8f8f8f", "5d": "#8f8f8f", "6": "#4d4d4d", "7": "#1a1a1a"}

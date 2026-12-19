@@ -14,9 +14,9 @@ Author: Md Kamruzzaman Kamrul, Bowen School of Construction Management, Purdue U
 01-search/
   search_strategy.md              executed Web of Science and Scopus strings, limits and result counts
 Supplemental_Tables_S1-S3.xlsx
-  Table S1                        charted characteristics of the 92 included studies, with field definitions
-  Table S2                        all 24 inferential tests, with Benjamini-Hochberg (q) and Holm corrections
-  Table S3                        crisp-set QCA of on-site use: truth table and consistency-threshold sweep
+  Table S1                        charted characteristics of the 86 included studies, with field definitions
+  Table S2                        all 25 inferential tests, with Benjamini-Hochberg (q) and Holm corrections
+  Table S3                        crisp-set QCA of on-site use: truth table and threshold sweep, with and without industry partnership
 scripts/
   make_figures.py                 architecture paradigms and paradigms by year (Fig. 3), and descriptive figures
                                   (publication year, application, paradigm by application, validation setting)
